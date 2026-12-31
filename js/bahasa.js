@@ -21,9 +21,15 @@ const TERJEMAHAN = {
   "Cart": "Keranjang",
   "Cart, {barang}": "Keranjang, {barang}",
   "Cart, empty": "Keranjang, kosong",
-  "Custom minifigures for your shelf, your desk, and that friend who is impossible to shop for.":
-    "Minifigure custom untuk rak, meja kerja, dan temanmu yang paling susah dicarikan kado.",
+  "The affordable way to complete your minifigure collection, one custom character at a time.":
+    "Cara affordable untuk melengkapi koleksi minifigure kamu, satu per satu karakter custom.",
   "Shop now": "Belanja sekarang",
+  "See it": "Lihat",
+  "See it: {nama}": "Lihat: {nama}",
+  "Choose a character": "Pilih karakter",
+  "Show {nama}": "Tampilkan {nama}",
+  "Previous character": "Karakter sebelumnya",
+  "Next character": "Karakter berikutnya",
   "Other": "Lainnya",
   "Azrael 06 minifigure with a red hood and red fabric cape": "Minifigure Azrael 06 dengan tudung merah dan jubah kain merah",
 
@@ -36,17 +42,9 @@ const TERJEMAHAN = {
   "{n} characters": "{n} karakter",
   "Coming soon": "Segera hadir",
 
-  // Stiker di foto (isian "cap" di config.js). Tanda | memisahkan baris atas dan bawah.
-  "Photo|soon": "Foto|menyusul",
-  "Fabric|cape!": "Jubah|kain!",
-  "Always|smiling": "Selalu|senyum",
-  "Two|tone": "Dua|warna",
-  "Jumbo|hat": "Topi|jumbo",
-  "Can|fly*": "Bisa|terbang*",
-  "Blaster|included": "Plus|blaster",
-  "Sharp|teeth": "Gigi|tajam",
-  "Extra|fierce": "Ekstra|galak",
-  "Pig|mask": "Topeng|babi",
+  // Stiker di foto. Tanda | memisahkan baris atas dan bawah.
+  "Pre|order": "Pre|order",
+  "In|stock": "Ready|stock",
 
   "{folder} minifigures are coming soon.": "Minifigure {folder} segera hadir.",
   "No characters match that. Try another word or pick a different folder.":
@@ -90,6 +88,10 @@ const TERJEMAHAN = {
   "Add one {nama}": "Tambah satu {nama}",
   "Remove {nama} from cart": "Hapus {nama} dari keranjang",
   "Your cart is empty. Scarecrow has been standing here all day.": "Keranjangmu masih kosong. Scarecrow sudah berdiri di sini seharian.",
+  "Done": "Selesai",
+  "Select all": "Pilih semua",
+  "Select {nama}": "Pilih {nama}",
+  "Remove ({n})": "Hapus ({n})",
   "Subtotal": "Subtotal",
   "Shipping not included.": "Belum termasuk ongkir.",
   "The shop’s WhatsApp number is not set yet in js/config.js.": "Nomor WhatsApp toko belum diisi di js/config.js.",

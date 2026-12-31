@@ -51,7 +51,7 @@ const Wilayah = (() => {
   /* ---------- Tampilan ---------- */
   const lengkap = () => manual !== null ? manual.length >= 10 && /\d{5}/.test(manual) : pilih.length === 4;
   const ringkas = () => pilih.map((x) => x.nama).join(", ");
-  // Untuk pesan pesanan: "Pancoran Mas, Kota Depok, Jawa Barat 16431"
+  // Untuk pesan pesanan: "Coblong, Kota Bandung, Jawa Barat 40132"
   const tulis = (d) => typeof d.manual === "string" ? d.manual
     : d.pilih.length === 4 ? `${d.pilih[2].nama}, ${d.pilih[1].nama}, ${d.pilih[0].nama} ${d.pilih[3].nama}` : "";
   const teks = () => tulis({ manual, pilih });
