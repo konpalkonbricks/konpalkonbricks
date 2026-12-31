@@ -262,6 +262,14 @@
     try { history.pushState(null, "", a.getAttribute("href")); } catch { /* pratinjau terisolasi */ }
   });
 
+  /* ---------- Gambar tidak bisa disimpan ----------
+     Klik kanan dan tekan lama dimatikan, kecuali di kolom isian (untuk tempel) dan tautan teks. */
+  document.addEventListener("contextmenu", (e) => {
+    const a = e.target.closest("a");
+    if (!e.target.closest("input, textarea") && (!a || a.querySelector("img"))) e.preventDefault();
+  });
+  document.addEventListener("dragstart", (e) => { if (!e.target.closest?.("input, textarea")) e.preventDefault(); });
+
   /* ---------- Menu HP ---------- */
   const menu = $("#menu"), tombolMenu = $("#buka-menu");
   const tutupMenu = () => { menu.classList.remove("buka"); tombolMenu.setAttribute("aria-expanded", "false"); };
