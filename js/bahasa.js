@@ -61,13 +61,16 @@ const TERJEMAHAN = {
 
   // Cara pesan dan tentang
   "Pick your characters": "Pilih karaktermu",
-  "Browse the collection by team and add your favourites to the cart.": "Lihat koleksi per tim, lalu masukkan favoritmu ke keranjang.",
+  "Open a folder or search by name, then add your favourites to the cart.": "Buka folder atau cari namanya, lalu masukkan favoritmu ke keranjang.",
+  "Fill in your details": "Isi data kamu",
+  "Press Order now, then enter your name, phone number and address. You can save the address for next time.":
+    "Tekan Pesan sekarang, lalu isi nama, nomor HP, dan alamat. Alamatnya bisa disimpan untuk pesanan berikutnya.",
   "Send it on WhatsApp": "Kirim lewat WhatsApp",
-  "Fill in your name, phone number and address. We turn your cart into a message, you hit send.":
-    "Isi nama, nomor HP, dan alamat. Isi keranjangmu kami ubah jadi pesan, kamu tinggal kirim.",
+  "Your order is already written as a message. WhatsApp opens, you press send.":
+    "Pesananmu sudah tertulis jadi pesan. WhatsApp terbuka, kamu tinggal tekan kirim.",
   "We pack and ship": "Kami kemas dan kirim",
-  "We confirm stock, shipping cost and payment over chat before your parcel leaves.":
-    "Stok, ongkir, dan pembayaran kami pastikan lewat chat sebelum paketmu berangkat.",
+  "In the chat we confirm stock, courier, shipping cost and how to pay, then your parcel leaves. You pay nothing on this website.":
+    "Di chat kami pastikan stok, kurir, ongkir, dan cara bayarnya, lalu paketmu berangkat. Tidak ada pembayaran di website ini.",
   "Meet the shop": "Tentang kami",
   "Konpalkon Bricks is a custom minifigure shop from Indonesia. We shoot our own photos on a cutting mat, so what you see is the real thing, not a render.":
     "Konpalkon Bricks adalah toko minifigure custom dari Indonesia. Fotonya kami ambil sendiri di atas cutting mat, jadi yang kamu lihat barang aslinya, bukan render.",

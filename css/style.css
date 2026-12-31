@@ -152,14 +152,15 @@ input::placeholder{color:#4d6358;opacity:1}
 
 /* Cara pesan: figur berdiri di atas bata */
 .cara{background:var(--kuning);padding:88px var(--sisi) 96px}
-.cara ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.cara ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .cara li{--w:var(--merah);color:var(--krem);display:flex;flex-direction:column}
-.cara li.tua{--w:var(--hijau-tua)} .cara li.hijau{--w:var(--hijau)}
+.cara li.tua{--w:var(--hijau-tua)} .cara li.hijau{--w:var(--hijau)} .cara li.zaitun{--w:var(--zaitun)}
 .cara li img{width:min(72%,290px);margin:0 auto -4px;position:relative;filter:drop-shadow(0 4px 3px rgba(20,8,0,.25))}
 .cara li>div{position:relative;flex:1;background:var(--w);padding:30px 26px 32px;border-radius:5px;margin-top:16px}
 .cara li>div::before{content:"";position:absolute;left:4%;right:4%;bottom:100%;height:16px;background:repeating-linear-gradient(90deg,transparent 0 4.500%,var(--w) 4.500% 15.500%,transparent 15.500% 20%)}
 .cara li img{margin-bottom:-2px}
-.cara h3{font-size:clamp(25px,2.500vw,33px);margin-bottom:10px}
+.cara h3{font-size:clamp(25px,2.1vw,31px);margin-bottom:10px}
+@media(max-width:1100px){.cara ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
 .cara li p{font-size:17px;line-height:1.42;max-width:32ch}
 
 /* Tentang */
