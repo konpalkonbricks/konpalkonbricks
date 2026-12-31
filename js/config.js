@@ -22,6 +22,7 @@ const FOLDER = ["DC/06", "DC/LOTDK", "Marvel/LMSH1", "Star Wars"];
    - grup   : folder produk, dipisah garis miring: "DC/06/Joker Team". Tim boleh dikosongkan,
               misalnya "Marvel/LMSH1". Tombol tim muncul otomatis dari isian ini.
    - cap    : tulisan di stiker bintang, maksimal dua baris. Hapus kalau tidak perlu.
+              Terjemahan Indonesianya ditulis di js/bahasa.js.
    - habis  : tambahkan  habis: true  kalau stok kosong
    - segera : true = foto belum ada, tampil sebagai "Coming soon" dan belum bisa dipesan.
               Kalau fotonya sudah siap, hapus "segera: true".
@@ -51,7 +52,7 @@ const PRODUK = [
   // Penguin Team
   { id: "penguin", nama: "Penguin 06", grup: "DC/06/Penguin Team", harga: 400000 },
   { id: "bane", nama: "Bane 06", grup: "DC/06/Penguin Team", harga: 400000 },
-  { id: "killer-croc", nama: "Killer Croc 06", grup: "DC/06/Penguin Team", harga: 400000, cap: ["Depok", "local"] },
+  { id: "killer-croc", nama: "Killer Croc 06", grup: "DC/06/Penguin Team", harga: 400000, cap: ["Sharp", "teeth"] },
   { id: "catwoman", nama: "Catwoman 06", grup: "DC/06/Penguin Team", harga: 450000 },
   { id: "manbat", nama: "Manbat 06", grup: "DC/06/Penguin Team", harga: 475000, segera: true },
 
