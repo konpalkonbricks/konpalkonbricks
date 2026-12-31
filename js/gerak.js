@@ -32,15 +32,29 @@ const Gerak = (() => {
 
   /* ---------- Pembuka: pilih karakter ---------- */
   const hero = $("#hero"), pentas = $("#pentas"), dunia = $("#dunia"), rel = $("#rel"), info = $("#hero-info"), belanja = $("#belanja");
-  // Hanya karakter yang sudah ada fotonya. Urutannya diacak setiap halaman dibuka, yang paling kiri tampil pertama.
-  // Kalau karakternya lebih banyak dari MAKS_COVER, tiap dibuka yang tampil bergantian secara acak.
-  const MAKS_COVER = 17;
-  const TOKOH = PRODUK.filter((p) => !p.segera && p.warna);
-  for (let i = TOKOH.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [TOKOH[i], TOKOH[j]] = [TOKOH[j], TOKOH[i]];
+  function acak(daftar) {
+    const d = [...daftar];
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    return d;
   }
-  TOKOH.splice(MAKS_COVER);
+  /* Acak tapi bergiliran: yang belum pernah tampil di browser ini didahulukan, lalu yang paling lama tidak tampil.
+     "tampil" karakter terdepan dicatat, jadi kunjungan berikutnya dimulai dari karakter lain. */
+  function urutGilir(kunci, daftar, tampil) {
+    const SIMPAN = "konpalkon-giliran-" + kunci;
+    let riwayat = [];
+    try { riwayat = JSON.parse(localStorage.getItem(SIMPAN)) || []; } catch { /* mode privat: acak biasa */ }
+    if (!Array.isArray(riwayat)) riwayat = [];
+    const pernah = riwayat.map((id) => daftar.find((p) => p.id === id)).filter(Boolean), tengah = Math.ceil(pernah.length / 2);
+    const urut = [...acak(daftar.filter((p) => !pernah.includes(p))), ...acak(pernah.slice(0, tengah)), ...acak(pernah.slice(tengah))];
+    const depan = urut.slice(0, tampil).map((p) => p.id);
+    try { localStorage.setItem(SIMPAN, JSON.stringify([...riwayat.filter((id) => !depan.includes(id)), ...depan])); } catch { /* mode privat */ }
+    return urut;
+  }
+  // Hanya karakter yang sudah ada fotonya. Kalau lebih banyak dari MAKS_COVER, yang tampil bergantian tiap halaman dibuka.
+  // Yang paling kiri tampil pertama, dan PEMBUKA karakter terdepan selalu beda dari beberapa kunjungan sebelumnya.
+  const MAKS_COVER = 17, PEMBUKA = 5;
+  const BERFOTO = PRODUK.filter((p) => !p.segera);
+  const TOKOH = urutGilir("pembuka", urutGilir("cover", BERFOTO.filter((p) => p.warna), MAKS_COVER).slice(0, MAKS_COVER), PEMBUKA);
   let kini = 0, sudahPilih = false, jamOtomatis = 0, permintaan = 0;
 
   // Judul dipecah per huruf supaya bisa melompat saat kepala figur terpasang.
@@ -55,7 +69,7 @@ const Gerak = (() => {
   function gambarInfo() {
     const p = TOKOH[kini];
     info.innerHTML = `<p class="hero-nama">${aman(p.nama)}</p>
-      <div class="beli"><strong>Rp${p.harga.toLocaleString("id-ID")}</strong><button class="tombol balik" type="button" data-ke="${p.id}" aria-label="${t("See it: {nama}", { nama: aman(p.nama) })}">${t("See it")}${ikon("panah")}</button></div>`;
+      <div class="beli">${TOKO.hargaDiPembuka ? `<strong>Rp${p.harga.toLocaleString("id-ID")}</strong>` : ""}<button class="tombol balik" type="button" data-ke="${p.id}" aria-label="${t("See it: {nama}", { nama: aman(p.nama) })}">${t("See it")}${ikon("panah")}</button></div>`;
   }
   function gambarRel() {
     rel.innerHTML = TOKOH.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === kini}" aria-label="${t("Show {nama}", { nama: aman(p.nama) })}"
@@ -309,6 +323,113 @@ const Gerak = (() => {
     addEventListener("scroll", minta, { passive: true }); addEventListener("resize", minta);
     ukur();
   }
+
+  /* ---------- Permintaan custom: siluet bertanda tanya yang berganti-ganti, karena siapa saja boleh diminta ---------- */
+  const racik = $("#racik"), ucap = document.createElement("div"), bata = $("#bata");
+  const UCAPAN = ["My favourite movie hero", "That one game character", "A villain nobody sells", "My own character", "Someone from my childhood"];
+  const siluet = PRODUK.filter((p) => !p.segera).map((p) => p.id).sort(() => Math.random() - 0.5);
+  let giliranRacik = 0, sosok = null;
+  ucap.className = "racik-ucap";
+  racik.append($("#rakit .alas").cloneNode(true), ucap);
+  const tulisUcap = () => { ucap.textContent = UCAPAN[giliranRacik % UCAPAN.length]; }; // sengaja tidak diterjemahkan
+  async function gantiSosok(gerak) {
+    const id = siluet[giliranRacik % siluet.length], el = document.createElement("div"), img = new Image(), [leher, pinggang] = potong(id);
+    el.className = "racik-figur"; el.style.setProperty("--y", (leher + pinggang) / 2 + 1);
+    img.alt = ""; img.width = 720; img.height = 744; img.src = gambar(id);
+    el.append(img, Object.assign(document.createElement("b"), { textContent: "?" }));
+    try { await img.decode(); } catch { /* tetap dipasang */ }
+    const lama = sosok; sosok = el;
+    tulisUcap();
+    if (!gerak || !lama) { lama?.remove(); ucap.before(el); return; }
+    // Yang lama memipih ke alasnya, yang baru melompat keluar dari tempat yang sama.
+    lama.animate([{ transform: "none" }, { transform: "scale(1.12,.04)" }], { duration: 150, easing: "ease-in", fill: "forwards" });
+    ucap.animate([{ transform: "scale(.5) rotate(-8deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, delay: 170, easing: "cubic-bezier(.3,1.5,.5,1)", fill: "backwards" });
+    setTimeout(() => {
+      lama.remove(); ucap.before(el);
+      el.animate([{ transform: "scale(1.12,.04)" }, { transform: "scale(.94,1.08) translateY(-5%)", offset: 0.5 }, { transform: "scale(1.03,.97)", offset: 0.78 }, { transform: "none" }], { duration: 420, easing: "ease-out" });
+    }, 150);
+  }
+  gantiSosok(false);
+  [...bata.children].forEach((li, i) => li.style.setProperty("--i", i));
+  if (!tenang.matches) {
+    let terlihat = false;
+    bata.classList.add("jatuh");
+    new IntersectionObserver(([e], pengamat) => { if (e.isIntersecting) { bata.classList.remove("jatuh"); pengamat.disconnect(); } }, { threshold: 0.12 }).observe(bata);
+    new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }, { threshold: 0.4 }).observe(racik);
+    setInterval(() => {
+      if (!terlihat || document.hidden || document.querySelector("dialog[open]")) return;
+      giliranRacik++; gantiSosok(true);
+    }, 2400);
+  }
+
+  /* ---------- Logo yang terbentuk saat digulir ----------
+     Tiap potongan logo ada di assets/brand/logo-keping.webp. Isian: letak di logo [x, y, lebar, tinggi], letak di lembar
+     potongan [x, y], mulai bergerak (0 sampai 0,58 dari guliran), lalu asalnya [geser x, geser y, putaran, ukuran]. */
+  const KEPING_LOGO = [
+    [[82, 0, 538, 434], [0, 0], 0, [0, 0, -150, 0.2]], // globe
+    [[0, 311, 351, 169], [0, 722], 0.1, [-520, 140, -60, 1]], // cincin kiri
+    [[471, 172, 249, 280], [0, 438], 0.16, [520, -180, 60, 1]], // cincin kanan
+    [[198, 87, 323, 339], [542, 0], 0.24, [0, -520, -16, 1]], // kepala
+    [[103, 481, 110, 51], [523, 722], 0.3, [-460, 90, 0, 1]], // garis kotak-kotak
+    [[182, 482, 72, 50], [637, 722], 0.34, [-460, 90, 0, 1]],
+    [[248, 482, 56, 49], [713, 722], 0.38, [-460, 90, 0, 1]],
+    [[289, 482, 62, 49], [773, 722], 0.42, [-460, 90, 0, 1]],
+    [[343, 482, 48, 49], [839, 722], 0.46, [-460, 90, 0, 1]],
+    [[391, 481, 37, 25], [891, 722], 0.5, [-460, 90, 0, 1]],
+    [[273, 257, 81, 65], [355, 722], 0.48, [0, 0, -30, 0]], // mata
+    [[374, 257, 79, 65], [440, 722], 0.51, [0, 0, 30, 0]],
+    [[314, 242, 275, 233], [253, 438], 0.5, [430, 330, 75, 1]], // kuas
+    [[469, 29, 163, 174], [532, 438], 0.58, [150, -210, 200, 0.1]], // bintang
+  ];
+  const logo = $("#logo-rakit");
+  if (tenang.matches) logo.classList.add("diam"); else {
+    const kanvas = logo.querySelector("canvas"), pena = kanvas.getContext("2d"), keping = new Image(), TEPI = 220;
+    let maju = -1, jalan = false, siap = false;
+    // 0 = bagian logo baru muncul di bawah layar, 1 = posisinya sudah pas dan logonya utuh.
+    const target = () => {
+      const atas = logo.closest("section").getBoundingClientRect().top, r = logo.getBoundingClientRect(), jarak = r.top - atas;
+      const mulai = innerHeight * 0.92 - jarak, akhir = Math.min(innerHeight * 0.1, innerHeight - 30 - jarak - r.height);
+      return Math.min(1, Math.max(0, (mulai - atas) / (mulai - akhir)));
+    };
+    const lukis = () => {
+      const k = kanvas.width / (720 + 2 * TEPI);
+      pena.setTransform(1, 0, 0, 1, 0, 0); pena.clearRect(0, 0, kanvas.width, kanvas.height);
+      KEPING_LOGO.forEach(([[x, y, w, h], [ax, ay], mulai, [dx, dy, putar, kecil]]) => {
+        const p = Math.min(1, Math.max(0, (maju - mulai) / 0.42)); if (!p) return;
+        const sisa = (1 - p) ** 3, u = 1 - (1 - kecil) * sisa; // cepat di awal, lalu mendarat pelan
+        pena.globalAlpha = Math.min(1, p * 4);
+        pena.setTransform(k, 0, 0, k, (TEPI + x + w / 2 + dx * sisa) * k, (TEPI + y + h / 2 + dy * sisa) * k);
+        pena.rotate(putar * sisa * Math.PI / 180); pena.scale(u, u);
+        pena.drawImage(keping, ax, ay, w, h, -w / 2, -h / 2, w, h);
+      });
+    };
+    const langkah = () => {
+      const beda = target() - maju;
+      maju = Math.abs(beda) < 0.002 ? maju + beda : maju + beda * 0.22;
+      lukis();
+      if (beda) requestAnimationFrame(langkah); else jalan = false;
+    };
+    const minta = () => { if (siap && !jalan && target() !== maju) { jalan = true; requestAnimationFrame(langkah); } };
+    const ukuran = () => {
+      const l = kanvas.offsetWidth * Math.min(2, devicePixelRatio || 1);
+      kanvas.width = Math.round(l); kanvas.height = Math.round(l * (532 + 2 * TEPI) / (720 + 2 * TEPI));
+      if (siap) { maju = target(); lukis(); }
+    };
+    keping.src = "assets/brand/logo-keping.webp";
+    keping.decode().then(() => { siap = true; ukuran(); }, () => logo.classList.add("diam")); // gambarnya gagal dimuat: logo biasa
+    addEventListener("scroll", minta, { passive: true }); addEventListener("resize", ukuran);
+  }
+
+  /* ---------- Barisan karakter di bawah About ----------
+     Diacak sendiri tiap halaman dibuka. Yang tidak ada di pembuka didahulukan, dan karakter terdepan di pembuka
+     ditaruh paling pinggir, jadi isinya tidak sama dengan pembuka. Urutan pertama berdiri di tengah layar. */
+  const MAKS_BARIS = 17, TENGAH_BARIS = 7;
+  const depanCover = TOKOH.slice(0, PEMBUKA), luarCover = BERFOTO.filter((p) => !TOKOH.includes(p));
+  const urutBaris = urutGilir("baris", luarCover.length >= TENGAH_BARIS ? luarCover : BERFOTO.filter((p) => !depanCover.includes(p)), TENGAH_BARIS);
+  const barisan = [];
+  [...urutBaris, ...acak(BERFOTO.filter((p) => !urutBaris.includes(p) && !depanCover.includes(p))), ...acak(depanCover)]
+    .slice(0, MAKS_BARIS).forEach((p, i) => { if (i % 2) barisan.unshift(p); else barisan.push(p); });
+  $("#barisan").innerHTML = barisan.map((p) => `<i><img src="${gambar(p.id)}" alt="" width="720" height="744" loading="lazy"></i>`).join("");
 
   /* ---------- Teks berjalan: ikut lebih cepat saat halaman digulir ---------- */
   const pita = $(".pita .jalan");

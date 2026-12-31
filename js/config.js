@@ -10,6 +10,17 @@ const TOKO = {
 
   // Username Instagram tanpa "@". Kosongkan kalau tidak ingin ditampilkan.
   instagram: "",
+
+  // Username TikTok tanpa "@". Tombolnya ada di pembuka halaman. Kosongkan kalau tidak ingin ditampilkan.
+  tiktok: "konpalkonbricks",
+
+  // true = harga tampil di pratinjau karakter di pembuka halaman.
+  hargaDiPembuka: false,
+
+  // Supaya gambar referensi dari Custom request langsung masuk ke Google Drive toko, di folder dengan
+  // nama pemesannya, dan permintaannya tercatat di Google Sheet. Isi dengan alamat Web app dari google-drive/PANDUAN.txt. Selama kosong,
+  // pembeli menempel atau membagikan gambarnya sendiri di chat.
+  unggahFoto: "https://script.google.com/macros/s/AKfycbwjLqcht5UpRl1iS-G6XPuVdQEUe3-XIF82U_4-Zdolui3BY79B9CMZXfBLYq5FbLX4/exec",
 };
 
 /* Susunan folder di picker, urut dari kiri ke kanan. Folder yang belum punya produk
@@ -38,7 +49,7 @@ const PRODUK = [
   { id: "gordon", nama: "Gordon 06", grup: "DC/06/Bat-fam", harga: 400000, segera: true },
 
   // Joker Team
-  { id: "joker", nama: "Joker 06", grup: "DC/06/Joker Team", harga: 425000, warna: ["#86d64f", "#2a0f4d", "#6a34b0"] },
+  { id: "joker", nama: "Joker 06", grup: "DC/06/Joker Team", harga: 450000, warna: ["#86d64f", "#2a0f4d", "#6a34b0"] },
   { id: "harley-quinn", nama: "Harley Quinn 06", grup: "DC/06/Joker Team", harga: 400000, warna: ["#f3e6d3", "#9c1420", "#1b1416"] },
   { id: "scarecrow", nama: "Scarecrow 06", grup: "DC/06/Joker Team", harga: 425000, warna: ["#dfc78a", "#3a1c08", "#8a3f16"] },
   { id: "mad-hatter", nama: "Mad Hatter 06", grup: "DC/06/Joker Team", harga: 475000, warna: ["#bba6f2", "#221047", "#1f8a4c"] },
